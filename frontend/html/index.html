@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胡雲中 AZhong｜個人網站</title>
+<meta name="description" content="胡雲中(AZhong)的個人網站:作品、技能與聯絡方式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">胡雲中</a>
+    <div class="right">
+      <span class="now"><span class="dot" aria-hidden="true"></span><span id="clock">--:--</span></span>
+      <button id="theme" type="button" aria-label="切換深色或淺色模式">深色</button>
+    </div>
+    <nav aria-label="主選單">
+      <a href="#about">關於我</a>
+      <a href="#work">作品</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="txt">
+      <h1>你好,<br>我是<span>AZhong</span></h1>
+      <p class="lead">我是胡雲中,正在學習用 HTML、CSS 與 JavaScript,把想法做成清楚、好用的網頁。</p>
+      <div class="btns">
+        <a class="btn fill" href="#work">看我的作品</a>
+        <a class="btn" href="#contact">聯絡我</a>
+      </div>
+    </div>
+    <div class="photo"><img src="../images/photo.jpg" alt="胡雲中的照片:戴著棕色棒球帽與黑框眼鏡"></div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>關於我</h2>
+    <p>大家好,我是胡雲中,也可以叫我 AZhong。我喜歡把複雜的東西整理得簡單,也在乎網頁在手機上的使用體驗。</p>
+    <p>這個網站是我整理作品與學習紀錄的地方,會隨著我學到的東西慢慢更新。</p>
+  </section>
+
+  <section id="work">
+    <h2>作品</h2>
+    <div class="tabs" role="group" aria-label="作品分類">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="web" aria-pressed="false">網站</button>
+      <button type="button" data-f="tool" aria-pressed="false">小工具</button>
+      <button type="button" data-f="note" aria-pressed="false">筆記</button>
+    </div>
+    <ul class="proj">
+      <li data-c="web"><a href="#"><h3>個人網站</h3><span class="desc">就是你現在看到的這個網站,放在 GitHub Pages 上。</span><span class="meta">網站<br>2026</span></a></li>
+      <li data-c="tool"><a href="#"><h3>記帳小幫手</h3><span class="desc">純前端記帳工具,資料存在瀏覽器裡。(範例,請換成你的作品)</span><span class="meta">小工具<br>2026</span></a></li>
+      <li data-c="web"><a href="#"><h3>攝影作品集</h3><span class="desc">以大圖為主的相簿網站,支援手機滑動。(範例)</span><span class="meta">網站<br>2026</span></a></li>
+      <li data-c="note"><a href="#"><h3>CSS Grid 學習筆記</h3><span class="desc">用實際版面範例整理 Grid 的常用寫法。(範例)</span><span class="meta">筆記<br>2026</span></a></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>技能</h2>
+    <div class="skills">
+      <div><h3>前端</h3><ul><li>HTML / CSS</li><li>JavaScript</li><li>響應式設計</li></ul></div>
+      <div><h3>工具</h3><ul><li>Git / GitHub</li><li>VS Code</li></ul></div>
+      <div><h3>其他</h3><ul><li>網頁版面設計</li><li>學習筆記整理</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>聯絡我</h2>
+    <p>想合作或聊聊,歡迎直接打電話:</p>
+    <p style="margin-top:16px"><a class="tel" href="tel:0916200517">0916-200-517</a></p>
+    <div class="links">
+      <a href="https://github.com/your-username">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© <span id="year">2026</span> 胡雲中 AZhong. 以 HTML、CSS、JavaScript 手工打造。</footer>
+</main>
+
+<script src="../javascript/script.js"></script>
+</body>
+</html>
