@@ -1,23 +1,48 @@
 <!DOCTYPE html>
+<!-- ==========================================================
+     index.html:網頁的內容與結構(有哪些文字、圖片、連結)
+     外觀在 ../css/style.css,互動功能在 ../javascript/script.js
+     ========================================================== -->
 <html lang="zh-Hant">
 <head>
+<!-- ---------- 網頁基本設定(訪客看不到,但瀏覽器與搜尋引擎會讀取) ---------- -->
+
+<!-- 使用 UTF-8 編碼,中文才不會變成亂碼 -->
 <meta charset="UTF-8">
+
+<!-- 響應式設計必備:讓網頁寬度跟著手機螢幕寬度,不會縮得很小 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- 瀏覽器分頁上顯示的標題 -->
 <title>AZhong的秘密小網站</title>
+
+<!-- 網站簡介,搜尋引擎搜尋結果會顯示這段文字 -->
 <meta name="description" content="胡雲中(AZhong)的個人網站:作品、技能與聯絡方式。">
+
+<!-- 載入 Google 字型(思源黑體與思源宋體),preconnect 讓字型載入更快 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+
+<!-- 載入自己的樣式檔(../ 代表回到上一層資料夾,再進入 css 資料夾) -->
 <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+
+<!-- ==================== 頂部列:名稱、導覽選單、時間、深色按鈕 ==================== -->
 <header>
   <div class="bar">
+    <!-- 左上角網站名稱,點擊會回到頁面最上方 -->
     <a class="brand" href="#top">AZhong的秘密小網站</a>
+
+    <!-- 右上角:台灣時間(由 script.js 填入)與深色/淺色切換按鈕 -->
     <div class="right">
       <span class="now"><span class="dot" aria-hidden="true"></span><span id="clock">--:--</span></span>
       <button id="theme" type="button" aria-label="切換深色或淺色模式">深色</button>
     </div>
+
+    <!-- 導覽選單:href="#xxx" 會跳到下方對應 id 的區塊 -->
     <nav aria-label="主選單">
       <a href="#about">關於我</a>
       <a href="#work">作品</a>
@@ -29,33 +54,48 @@
   </div>
 </header>
 
+
+<!-- ==================== 主要內容 ==================== -->
 <main id="top">
+
+  <!-- ---------- 首頁:大標題、一句話介紹、按鈕、大頭照 ---------- -->
   <section class="hero">
     <div class="txt">
       <h1>你好,<br>我是<span>AZhong</span></h1>
       <p class="lead">我是胡雲中,正在學習用 HTML、CSS 與 JavaScript,把想法做成清楚、好用的網頁。</p>
+      <!-- 兩個快速按鈕:跳到作品區與聯絡區 -->
       <div class="btns">
         <a class="btn fill" href="#work">看我的作品</a>
         <a class="btn" href="#contact">聯絡我</a>
       </div>
     </div>
+    <!-- 大頭照(alt 是圖片說明,給視障者的朗讀程式使用,圖片載入失敗時也會顯示) -->
     <div class="photo"><img src="../images/photo.jpg" alt="胡雲中的照片:戴著棕色棒球帽與黑框眼鏡"></div>
   </section>
 
+
+  <!-- ---------- 關於我:自我介紹 ---------- -->
   <section id="about" class="about">
     <h2>關於我</h2>
     <p>大家好,我是胡雲中,也可以叫我 AZhong。我喜歡把複雜的東西整理得簡單,也在乎網頁在手機上的使用體驗。</p>
     <p>這個網站是我整理作品與學習紀錄的地方,會隨著我學到的東西慢慢更新。</p>
   </section>
 
+
+  <!-- ---------- 作品:專題與個人網站 ----------
+       新增作品時,複製一整個 <li>...</li> 貼在後面,再修改文字即可 -->
   <section id="work">
     <h2>作品</h2>
-        <ul class="proj">
-      <li><div class="item"><h3>即時 AI 全端網頁生成與發布系統</h3><span class="desc">大學專題作品,榮獲技優專班專題成果發表競賽最佳技術獎。</span><span class="meta">專題</span></div></li>
-      <li><div class="item"><h3>個人網站</h3><span class="desc">就是你現在看到的這個網站,以 HTML、CSS、JavaScript 手寫,放在 GitHub Pages 上。</span><span class="meta">網站</span></div></li>
+    <ul class="proj">
+      <!-- 作品 1:大學專題(因資料安全考量,不放連結) -->
+      <li><div class="item"><h3>即時 AI 全端網頁生成與發布系統</h3><span class="desc">大學專題作品,榮獲技優專班專題成果發表競賽最佳技術獎。我主要負責前端設計與後台頁面設計,也協助後端同學處理 API 串接、回傳文字給助理等工作。</span><span class="meta">專題</span></div></li>
+      <!-- 作品 2:個人網站(右側「網站」兩個字是連結) -->
+      <li><div class="item"><h3>個人網站</h3><span class="desc">就是你現在看到的這個網站,以 HTML、CSS、JavaScript 手寫,放在 GitHub Pages 上。</span><span class="meta"><a href="https://azhong41241214.github.io/frontend/html/index.html">網站</a></span></div></li>
     </ul>
   </section>
 
+
+  <!-- ---------- 技能:依類別分欄列出 ---------- -->
   <section id="skills">
     <h2>技能</h2>
     <div class="skills">
@@ -66,16 +106,20 @@
     </div>
   </section>
 
+
+  <!-- ---------- 學歷與證照:左右兩欄的時間軸 ---------- -->
   <section id="background">
     <h2>學歷與證照</h2>
     <div class="bg">
+      <!-- 左欄:學歷(由新到舊);<em> 標籤會顯示成藍色粗體 -->
       <div>
         <h3>學歷</h3>
         <ul class="tl">
           <li><b>國立虎尾科技大學</b><span>資訊管理系,就學中</span></li>
-          <li><b>私立啟英高中</b><span>資訊科,畢業,<em>議長獎</em></span></li>
+          <li><b>私立啟英高中</b><span>資訊科,以<em>議長獎</em>畢業</span></li>
         </ul>
       </div>
+      <!-- 右欄:證照(乙級在前、丙級在後) -->
       <div>
         <h3>證照</h3>
         <ul class="tl">
@@ -89,6 +133,8 @@
     </div>
   </section>
 
+
+  <!-- ---------- 實習與競賽:時間軸(由新到舊) ---------- -->
   <section id="experience">
     <h2>實習與競賽</h2>
     <div class="exp-wrap">
@@ -100,19 +146,40 @@
     </div>
   </section>
 
+
+  <!-- ---------- 聯絡我:電話、信箱、GitHub ---------- -->
   <section id="contact">
     <h2>聯絡我</h2>
     <p>想合作或聊聊,歡迎打電話或寄信給我:</p>
+    <!-- tel: 開頭的連結,在手機上點擊會直接撥號 -->
     <p style="margin-top:16px"><a class="tel" href="tel:0916200517">0916-200-517</a></p>
+    <!-- mailto: 開頭的連結,點擊會開啟寄信軟體 -->
     <p><a class="mail" href="mailto:a0903396521@gmail.com">a0903396521@gmail.com</a></p>
+    <!-- 社群圖示:用內嵌 SVG 向量圖,放大不會模糊,顏色會跟著主題(深色/淺色)自動改變。
+         aria-label 與 title 是替代文字,滑鼠停留時會顯示名稱,視障者的朗讀程式也讀得到 -->
     <div class="links">
-      <a href="https://github.com/your-username">GitHub</a>
+      <!-- GitHub -->
+      <a href="https://github.com/AZhong41241214" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/ggwp._.0410/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/hu.yunzhong.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
     </div>
   </section>
 
+
+  <!-- ---------- 頁尾:版權文字(年份由 script.js 自動更新) ---------- -->
   <footer>© <span id="year">2026</span> 胡雲中 AZhong. 以 HTML、CSS、JavaScript 手工打造。</footer>
 </main>
 
+
+<!-- 載入互動功能檔案。放在網頁最下方,等內容都載入完才執行,才找得到上面的元素 -->
 <script src="../javascript/script.js"></script>
 </body>
 </html>
