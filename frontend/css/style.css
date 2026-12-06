@@ -59,7 +59,7 @@ p+p{margin-top:1em}
 .tabs button{font:inherit;font-size:15px;background:none;border:1px solid var(--line);color:var(--mute);padding:4px 16px;border-radius:999px;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .proj{list-style:none;padding:0}
-.proj li a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.proj li a,.proj li .item{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .proj li a:hover h3{color:var(--accent)}
 .proj h3{font-size:20px;font-weight:700;transition:color .2s}
 .proj .desc{grid-column:1;color:var(--mute);font-size:16px}
@@ -75,6 +75,8 @@ p+p{margin-top:1em}
 .tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
 .tl b{display:block;font-weight:700}
 .tl span{color:var(--mute);font-size:15px}
+.tl em{font-style:normal;font-weight:700;color:var(--accent)}
+.exp-wrap{max-width:600px}
 .tel{font-family:var(--serif);font-weight:900;font-size:clamp(30px,7vw,56px);text-decoration:none;border-bottom:3px solid var(--accent);letter-spacing:.02em}
 .tel:hover{color:var(--accent)}
 .mail{display:inline-block;margin-top:14px;font-size:clamp(18px,4.5vw,24px);font-weight:500;word-break:break-all}
