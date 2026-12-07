@@ -1,0 +1,175 @@
+/* ==========================================================
+   handbook.css:知識小寶典專用樣式(顏色、字型變數沿用 learn.css)
+   ========================================================== */
+
+/* ---------- 1. 版面寬度 ---------- */
+main.wide { max-width: 1200px; }
+header .bar { max-width: 1200px; }                 /* 頂部列也加寬,和內容左右對齊 */
+nav a[aria-current="page"] { color: var(--ink); }  /* 目前所在頁面的導覽項目 */
+
+/* ---------- 2. 頁首:標題、語言標籤 ---------- */
+.book-hero { padding-top: 44px; }
+.book-hero .lead { margin-bottom: 18px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font: inherit;
+  font-weight: 700;
+  color: var(--c);
+  background: transparent;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  padding: 4px 18px;
+}
+.pill.on { background: var(--c); color: var(--bg); }
+.pill:disabled { opacity: .45; border-style: dashed; cursor: not-allowed; }   /* 還沒開放的語言 */
+.tip { margin-top: 16px; color: var(--mute); font-size: 14px; }
+
+/* ---------- 3. 左右兩欄:目錄 + 內容 ---------- */
+.book {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+/* ---------- 4. 目錄(往下捲時固定在左邊) ---------- */
+.toc {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px 14px;
+}
+.toc summary { font-weight: 900; cursor: pointer; }
+.toc h4 {                                   /* 分組標題:初階、中階… */
+  margin: 14px 0 4px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--mute);
+}
+.toc a {
+  display: block;
+  text-decoration: none;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--line);
+}
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--py); border-color: var(--py); }   /* 目前閱讀到的章節 */
+
+/* ---------- 5. 章節 ---------- */
+.chap {
+  padding: 36px 0 8px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;                   /* 點目錄跳轉時,不會被頂部列擋住 */
+}
+.chap:first-child { border-top: 0; padding-top: 0; }
+.chap h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.lv {                                        /* 章節標題旁的等級小標籤 */
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg);
+  border-radius: 999px;
+  padding: 0 10px;
+  line-height: 1.7;
+}
+.lv[data-lv="初階"] { background: var(--py); }
+.lv[data-lv="中階"] { background: var(--css); }
+.lv[data-lv="進階"] { background: var(--html); }
+.lv[data-lv="工具"] { background: var(--js); }
+
+.chap p { margin: 10px 0; }
+.chap ul { margin: 10px 0; padding-left: 1.3em; }
+.chap li { margin: 4px 0; }
+.chap :not(pre) > code {                     /* 文字中間的小段程式碼 */
+  font-family: var(--mono);
+  font-size: .9em;
+  color: var(--js);
+  background: #1B2447;
+  border-radius: 6px;
+  padding: 1px 7px;
+}
+
+/* ---------- 6. 程式碼區塊(上方工具列 + 程式碼) ---------- */
+.cb {
+  margin: 14px 0;
+  background: #0A0F20;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cb-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px 4px 14px;
+  background: #10172F;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--mute);
+}
+.cb-btns { display: flex; gap: 6px; }
+.cb-btn {
+  font: inherit;
+  font-size: 13px;
+  color: var(--mute);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.cb-btn:hover { color: var(--ink); border-color: var(--mute); }
+.cb-btn.run { color: var(--bg); background: var(--py); border-color: var(--py); font-weight: 700; }
+.cb pre {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-x: auto;                          /* 太長的程式碼可以左右滑動 */
+}
+/* 程式碼上色:註解、字串、關鍵字、內建函式、數字 */
+.t-c { color: #6C7AA6; font-style: italic; }
+.t-s { color: var(--py); }
+.t-k { color: var(--css); }
+.t-f { color: var(--js); }
+.t-n { color: var(--html); }
+
+/* ---------- 7. 表格與提示框 ---------- */
+.tbl { margin: 14px 0; overflow-x: auto; }   /* 表格太寬時可左右滑動 */
+.tbl table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th, .tbl td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { color: var(--mute); font-weight: 500; white-space: nowrap; }
+.note {                                      /* 黃色提示框 */
+  margin: 14px 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  background: rgba(255, 212, 59, .08);
+  border-left: 3px solid var(--js);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ---------- 8. 響應式設計 ---------- */
+@media (max-width: 820px) {
+  .book { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; }   /* 手機:目錄放在最上面,可收合 */
+}
+@media (max-width: 600px) {
+  .chap h3 { font-size: 21px; }
+  .cb pre { font-size: 13.5px; padding: 10px 12px; }
+}

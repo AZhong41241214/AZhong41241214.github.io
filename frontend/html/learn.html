@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     learn.html:程式語言學習小天地(互動式學習網頁)
+     樣式:../css/learn.css    互動功能:../javascript/learn.js
+     ========================================================== -->
+<html lang="zh-Hant">
+<head>
+<!-- ---------- 網頁基本設定 ---------- -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程式語言學習小天地</title>
+<meta name="description" content="用小測驗和範例,輕鬆學 HTML、CSS、JavaScript、Python 的互動式學習網頁。">
+
+<!-- 載入 Google 字型(思源黑體) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/learn.css">
+</head>
+
+<body>
+
+<!-- ==================== 頂部列:標誌、導覽、回個人網站 ==================== -->
+<header>
+  <div class="bar">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">&lt;/&gt;</span>程式語言學習小天地</a>
+    <nav aria-label="主選單">
+      <a href="#langs">選語言</a>
+      <a href="#lesson">開始學習</a>
+      <a href="index.html">回個人網站</a>
+      <!-- 最右邊的「編譯器」:做成醒目的膠囊按鈕,點下去進入線上寫程式頁面 -->
+      <a class="nav-cta" href="compiler.html">編譯器</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ---------- 首頁:標題、說明、按鈕,右邊是假的程式碼編輯器 ---------- -->
+  <section class="hero">
+    <div class="txt">
+      <h1>程式語言<br>學習<span>小天地</span></h1>
+      <p class="lead">挑一個語言,看範例、做小測驗,一步一步把程式學起來。</p>
+      <a class="btn" href="#langs">開始學習</a>
+    </div>
+    <!-- 編輯器裝飾圖:純 HTML/CSS 畫出來,游標會閃爍 -->
+    <div class="editor" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <pre><span class="k">function</span> <span class="f">hello</span>() {
+  <span class="k">return</span> <span class="s">"歡迎來學程式!"</span>;
+}<span class="cursor"></span></pre>
+    </div>
+  </section>
+
+  <!-- ---------- 選語言:四張卡片,點一下就切換下方的學習內容 ---------- -->
+  <section id="langs">
+    <h2>選一個語言</h2>
+    <div class="cards">
+      <button class="card" data-lang="html" style="--c:var(--html)"><b>HTML</b><span>網頁的骨架</span></button>
+      <button class="card" data-lang="css" style="--c:var(--css)"><b>CSS</b><span>網頁的外觀</span></button>
+      <button class="card" data-lang="js" style="--c:var(--js)"><b>JavaScript</b><span>網頁的互動</span></button>
+      <button class="card" data-lang="py" style="--c:var(--py)"><b>Python</b><span>資料與自動化</span></button>
+    </div>
+  </section>
+
+  <!-- ---------- 學習區:左邊是教學與範例程式,右邊是小測驗(內容由 learn.js 填入) ---------- -->
+  <section id="lesson">
+    <h2>開始學習</h2>
+    <div class="lesson">
+      <article class="learn">
+        <span class="tag" id="lang-tag"></span>
+        <h3 id="lesson-title"></h3>
+        <p id="lesson-text"></p>
+        <pre class="code"><code id="lesson-code"></code></pre>
+      </article>
+
+      <div class="quiz">
+        <div class="qhead"><h3>小測驗</h3><span id="progress"></span></div>
+        <p id="question" class="q"></p>
+        <div id="options" class="opts"></div>
+        <p id="feedback" class="fb" aria-live="polite"></p>
+        <button id="next" class="btn small" type="button" hidden>下一題</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="year">2026</span> azhong41241214 版權所有</footer>
+</main>
+
+<script src="../javascript/learn.js"></script>
+</body>
+</html>

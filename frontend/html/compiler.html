@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     compiler.html:線上編譯器(寫程式、按執行、看結果)
+     樣式:../css/learn.css(共用)+ ../css/compiler.css(本頁專用)
+     功能:../javascript/compiler.js
+     ========================================================== -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>編譯器|程式語言學習小天地</title>
+<meta name="description" content="在瀏覽器裡直接寫 HTML、JavaScript、Python 並執行的線上編譯器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/learn.css">
+<link rel="stylesheet" href="../css/compiler.css">
+</head>
+
+<body>
+
+<!-- ==================== 頂部列(和學習網頁一致,方便來回切換) ==================== -->
+<header>
+  <div class="bar">
+    <a class="brand" href="learn.html"><span class="logo" aria-hidden="true">&lt;/&gt;</span>程式語言學習小天地</a>
+    <nav aria-label="主選單">
+      <a href="learn.html">學習區</a>
+      <a href="index.html">回個人網站</a>
+      <a class="nav-cta" href="compiler.html" aria-current="page">編譯器</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wide">
+  <section class="tool">
+    <h2>線上編譯器</h2>
+
+    <!-- ---------- 工具列:選語言、執行、範例、清除 ---------- -->
+    <div class="toolbar">
+      <!-- 語言切換(data-lang 對應 compiler.js 裡的 RUNNERS) -->
+      <div class="langs" role="group" aria-label="選擇語言">
+        <button type="button" class="lg" data-lang="html" style="--c:var(--html)" aria-pressed="false">HTML</button>
+        <button type="button" class="lg" data-lang="js" style="--c:var(--js)" aria-pressed="true">JavaScript</button>
+        <button type="button" class="lg" data-lang="py" style="--c:var(--py)" aria-pressed="false">Python</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="example" class="ghost">載入範例</button>
+        <button type="button" id="clear" class="ghost">清除輸出</button>
+        <button type="button" id="stop" class="ghost" hidden>■ 停止</button>
+        <button type="button" id="run" class="btn small">▶ 執行</button>
+      </div>
+    </div>
+
+    <!-- ---------- 工作區:左邊寫程式,右邊看結果 ---------- -->
+    <div class="work">
+      <!-- 編輯區:左側行號 + 右側輸入框 -->
+      <div class="ide">
+        <pre id="gutter" class="gutter" aria-hidden="true">1</pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="程式碼編輯區"></textarea>
+      </div>
+
+      <!-- 輸出區:JavaScript / Python 顯示在 console,HTML 顯示在 preview -->
+      <div class="out">
+        <div class="out-head"><span id="out-title">輸出</span><span id="status">準備就緒</span></div>
+        <div id="console" class="console" aria-live="polite"></div>
+        <iframe id="preview" title="HTML 預覽" sandbox="allow-scripts" hidden></iframe>
+      </div>
+    </div>
+
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <footer>© <span id="year">2026</span> azhong41241214 版權所有</footer>
+</main>
+
+<script src="../javascript/compiler.js"></script>
+</body>
+</html>

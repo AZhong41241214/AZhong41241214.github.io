@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     handbook.html:知識小寶典(把各種程式語言的語法整理成可查閱的教學)
+     目前內容:Python(初階 → 進階,含 import、pip、git 常用指令)
+     樣式:../css/learn.css(共用)+ ../css/handbook.css(本頁專用)
+     功能:../javascript/handbook.js(自動產生目錄、程式碼上色、複製與試跑按鈕)
+     新增章節時:複製一個 <section class="chap"> 區塊修改即可,目錄會自動更新
+     ========================================================== -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識小寶典|程式語言學習小天地</title>
+<meta name="description" content="Python 從入門到進階的語法整理,包含 import、pip、git 等常用指令。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/learn.css">
+<link rel="stylesheet" href="../css/handbook.css">
+</head>
+
+<body>
+
+<!-- ==================== 頂部列(和其他頁面一致) ==================== -->
+<header>
+  <div class="bar">
+    <a class="brand" href="learn.html"><span class="logo" aria-hidden="true">&lt;/&gt;</span>程式語言學習小天地</a>
+    <nav aria-label="主選單">
+      <a href="learn.html#langs">選語言</a>
+      <a href="handbook.html" aria-current="page">知識小寶典</a>
+      <a href="learn.html#lesson">開始學習</a>
+      <a href="index.html">回個人網站</a>
+      <a class="nav-cta" href="compiler.html">編譯器</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wide">
+
+  <!-- ---------- 標題與語言切換(其他語言之後陸續加入) ---------- -->
+  <section class="book-hero">
+    <h2>知識小寶典</h2>
+    <p class="lead">把語法一次整理好:從第一行程式到進階技巧,再加上 pip、git 這些每天都會用到的指令。</p>
+    <div class="pills" role="group" aria-label="選擇語言">
+      <button type="button" class="pill on" style="--c:var(--py)" aria-pressed="true">Python</button>
+      <button type="button" class="pill" style="--c:var(--html)" disabled>HTML・整理中</button>
+      <button type="button" class="pill" style="--c:var(--css)" disabled>CSS・整理中</button>
+      <button type="button" class="pill" style="--c:var(--js)" disabled>JavaScript・整理中</button>
+    </div>
+    <p class="tip">小提醒:範例右上角的「▶ 試試看」會把程式碼帶到編譯器直接執行,「複製」可以複製到自己的編輯器。</p>
+  </section>
+
+  <div class="book">
+    <!-- 左側目錄:由 handbook.js 依照下方章節自動產生(手機上可收合) -->
+    <details class="toc" open>
+      <summary>目錄</summary>
+      <nav id="toc" aria-label="章節目錄"></nav>
+    </details>
+
+    <!-- ==================== 右側:Python 章節內容 ====================
+         每個章節是一個 <section class="chap">,data-level 決定它在目錄中的分組
+         程式碼區塊:<pre class="code" data-lang="py" data-run> 可以在編譯器執行;
+                    data-lang="sh" 是終端機指令(只能複製) -->
+    <article id="content">
+
+      <!-- ===== 初階 1:認識 Python ===== -->
+      <section class="chap" id="py-start" data-level="初階">
+        <h3>1. 認識 Python 與第一支程式</h3>
+        <p>Python 的語法簡潔、容易閱讀,常用在資料分析、自動化、網頁後端(Flask、Django)與人工智慧。</p>
+<pre class="code" data-lang="py" data-run>
+print("Hello, World!")   # 在畫面上印出文字
+# 以 # 開頭的是註解,Python 不會執行
+</pre>
+        <p>在電腦上執行 Python 檔案(儲存成 <code>hello.py</code> 之後):</p>
+<pre class="code" data-lang="sh">
+python hello.py      # Windows 也可以用 py hello.py
+python --version     # 查看 Python 版本
+</pre>
+        <div class="note">Python 用「縮排」(通常 4 個空白)表示程式區塊,不是用大括號。縮排不一致會出現 <code>IndentationError</code>。</div>
+      </section>
+
+      <!-- ===== 初階 2:變數與資料型態 ===== -->
+      <section class="chap" id="py-vars" data-level="初階">
+        <h3>2. 變數與資料型態</h3>
+        <p>變數就是替資料取的名字,用 <code>=</code> 指定,不需要先宣告型態。</p>
+<pre class="code" data-lang="py" data-run>
+name = "AZhong"      # str 字串
+age = 20             # int 整數
+height = 175.5       # float 小數
+is_student = True    # bool 布林(True / False)
+nothing = None       # None 代表「沒有值」
+
+print(type(age))     # 用 type() 查看型態
+</pre>
+        <p>型態轉換與一次指定多個變數:</p>
+<pre class="code" data-lang="py" data-run>
+n = int("123")       # 字串 → 整數
+f = float("3.14")    # 字串 → 小數
+s = str(99)          # 數字 → 字串
+print(n + 1, f, s + "!")
+
+x, y = 1, 2          # 一次指定兩個
+x, y = y, x          # 交換兩個變數的值
+print(x, y)          # 2 1
+</pre>
+        <ul>
+          <li>命名:只能用字母、數字、底線,不能數字開頭,區分大小寫。</li>
+          <li>慣用 <code>snake_case</code>(小寫加底線),不能用關鍵字(如 <code>if</code>、<code>for</code>)。</li>
+        </ul>
+      </section>
+
+      <!-- ===== 初階 3:運算子 ===== -->
+      <section class="chap" id="py-ops" data-level="初階">
+        <h3>3. 運算子</h3>
+        <div class="tbl"><table>
+          <tr><th>類型</th><th>運算子</th><th>說明與範例</th></tr>
+          <tr><td>算術</td><td><code>+ - *</code></td><td>加、減、乘</td></tr>
+          <tr><td></td><td><code>/</code></td><td>除法,結果一定是小數:<code>7 / 2</code> → 3.5</td></tr>
+          <tr><td></td><td><code>//</code> <code>%</code></td><td>整數除法與餘數:<code>7 // 2</code> → 3,<code>7 % 2</code> → 1</td></tr>
+          <tr><td></td><td><code>**</code></td><td>次方:<code>2 ** 3</code> → 8</td></tr>
+          <tr><td>比較</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>結果是 True 或 False;<code>==</code> 是「相等」,<code>=</code> 才是指定</td></tr>
+          <tr><td>邏輯</td><td><code>and or not</code></td><td>且、或、非</td></tr>
+          <tr><td>成員</td><td><code>in</code> <code>not in</code></td><td>是否包含:<code>"a" in "banana"</code></td></tr>
+          <tr><td>指定</td><td><code>+= -= *= /=</code></td><td><code>x += 1</code> 等於 <code>x = x + 1</code></td></tr>
+        </table></div>
+<pre class="code" data-lang="py" data-run>
+print(7 / 2, 7 // 2, 7 % 2, 2 ** 3)   # 3.5 3 1 8
+print(3 > 2 and 5 != 5)               # False
+print("a" in "banana")                # True
+print(1 &lt; 5 &lt; 10)                     # 可以連續比較:True
+</pre>
+      </section>
+
+      <!-- ===== 初階 4:字串 ===== -->
+      <section class="chap" id="py-str" data-level="初階">
+        <h3>4. 字串</h3>
+        <p>字串可以用單引號、雙引號,三個引號可以寫多行。索引從 0 開始,負數代表從後面數。</p>
+<pre class="code" data-lang="py" data-run>
+s = "Python"
+print(s[0], s[-1])       # P n
+print(s[1:4])            # yth(切片:含頭不含尾)
+print(s[::-1])           # nohtyP(反轉)
+print(len(s))            # 6
+
+text = "  Hello, Python  "
+print(text.strip())                 # 去掉前後空白
+print(text.upper(), text.lower())   # 大寫、小寫
+print("a,b,c".split(","))           # 切成清單
+print("-".join(["a", "b", "c"]))    # 用符號串起來
+print("cat".replace("c", "b"))      # 取代:bat
+print("Python".startswith("Py"), "Python".find("th"))   # True 2
+</pre>
+        <p>f-string 是最方便的格式化寫法,在字串前加 <code>f</code>,用 <code>{ }</code> 放變數或運算:</p>
+<pre class="code" data-lang="py" data-run>
+name, score = "AZhong", 95.456
+print(f"{name} 的分數是 {score:.1f}")     # 取到小數第 1 位
+print(f"{1234567:,}  {7:03d}  {0.256:.1%}")   # 千分位、補零、百分比
+</pre>
+        <div class="note">字串是「不可變」的,不能直接改其中一個字元(<code>s[0] = "p"</code> 會出錯),要用 <code>replace</code> 或切片組出新字串。</div>
+      </section>
+
+      <!-- ===== 初階 5:輸入與輸出 ===== -->
+      <section class="chap" id="py-io" data-level="初階">
+        <h3>5. 輸入與輸出</h3>
+        <p><code>print()</code> 可以用 <code>sep</code> 改分隔符號、<code>end</code> 改結尾。<code>input()</code> 讀取使用者輸入,<b>回傳的永遠是字串</b>,要算數字必須先轉型。</p>
+<pre class="code" data-lang="py" data-run>
+print("a", "b", "c", sep="-", end="!\n")   # a-b-c!
+
+name = input("你的名字:")
+age = int(input("年齡:"))          # 轉成整數才能計算
+print(f"{name} 明年 {age + 1} 歲")
+</pre>
+      </section>
+
+      <!-- ===== 初階 6:條件判斷 ===== -->
+      <section class="chap" id="py-if" data-level="初階">
+        <h3>6. 條件判斷 if</h3>
+<pre class="code" data-lang="py" data-run>
+score = 75
+if score >= 90:
+    print("優")
+elif score >= 60:
+    print("及格")
+else:
+    print("不及格")
+
+# 一行寫法(三元運算式)
+result = "及格" if score >= 60 else "不及格"
+print(result)
+</pre>
+        <p>這些值在條件裡會被當成 <code>False</code>(稱為 falsy):<code>0</code>、<code>0.0</code>、<code>""</code>、<code>[]</code>、<code>{}</code>、<code>None</code>、<code>False</code>,其他都是 <code>True</code>。</p>
+<pre class="code" data-lang="py" data-run>
+items = []
+if not items:
+    print("清單是空的")
+</pre>
+      </section>
+
+      <!-- ===== 初階 7:迴圈 ===== -->
+      <section class="chap" id="py-loop" data-level="初階">
+        <h3>7. 迴圈 for / while</h3>
+<pre class="code" data-lang="py" data-run>
+for i in range(3):               # 0 1 2
+    print(i)
+for i in range(1, 10, 2):        # 起點, 終點(不含), 間隔
+    print(i, end=" ")            # 1 3 5 7 9
+print()
+
+n = 0
+while n &lt; 3:                     # 條件成立就一直做
+    print("n =", n)
+    n += 1
+
+for i in range(10):
+    if i == 3:
+        continue                 # 跳過這一圈
+    if i == 6:
+        break                    # 直接結束迴圈
+    print(i, end=" ")
+print()
+</pre>
+        <p><code>enumerate</code> 同時拿到編號,<code>zip</code> 把兩個清單配對:</p>
+<pre class="code" data-lang="py" data-run>
+fruits = ["蘋果", "香蕉", "芭樂"]
+for idx, name in enumerate(fruits, start=1):
+    print(idx, name)
+
+prices = [30, 20, 25]
+for name, price in zip(fruits, prices):
+    print(f"{name}:{price} 元")
+</pre>
+        <div class="note"><code>while True:</code> 是無限迴圈,必須在裡面用 <code>break</code> 結束,不然程式會一直跑(編譯器超過 5 秒會自動停止)。</div>
+      </section>
+
+      <!-- ===== 初階 8:list 清單 ===== -->
+      <section class="chap" id="py-list" data-level="初階">
+        <h3>8. list 清單</h3>
+        <p>清單可以放任意資料、可以修改,用方括號建立。</p>
+<pre class="code" data-lang="py" data-run>
+nums = [3, 1, 2]
+nums.append(4)          # 加到最後 → [3, 1, 2, 4]
+nums.insert(0, 9)       # 插入到指定位置
+nums.remove(1)          # 刪除第一個值為 1 的
+last = nums.pop()       # 取出並刪除最後一個
+print(nums, last)
+
+nums.sort()             # 由小到大排序(直接改原清單)
+print(nums, sorted(nums, reverse=True))   # sorted() 不改原清單
+print(len(nums), sum(nums), min(nums), max(nums))
+print(nums[1:], nums + [7, 8])            # 切片、合併
+</pre>
+        <div class="note"><code>b = a</code> 不是複製,兩個名字指向「同一個清單」。要複製請用 <code>b = a.copy()</code> 或 <code>b = a[:]</code>。</div>
+      </section>
+
+      <!-- ===== 初階 9:dict / tuple / set ===== -->
+      <section class="chap" id="py-dict" data-level="初階">
+        <h3>9. dict、tuple 與 set</h3>
+        <p><b>dict(字典)</b>用「鍵 : 值」存資料,查詢很快:</p>
+<pre class="code" data-lang="py" data-run>
+person = {"name": "AZhong", "age": 20}
+person["age"] = 21                 # 修改
+person["city"] = "雲林"            # 新增
+print(person.get("phone", "沒有"))   # 鍵不存在時給預設值,不會出錯
+for key, value in person.items():
+    print(key, "→", value)
+print(list(person.keys()), "name" in person)
+del person["city"]                 # 刪除
+</pre>
+        <p><b>tuple</b> 像不能修改的清單;<b>set</b> 不會重複,常用來去重與集合運算:</p>
+<pre class="code" data-lang="py" data-run>
+point = (3, 4)
+x, y = point                       # 解包
+print(x, y)
+
+a = {1, 2, 3, 3}
+b = {3, 4}
+print(a, a | b, a &amp; b, a - b)       # 聯集、交集、差集
+print(list(set([1, 1, 2, 2, 3])))  # 清單去重
+</pre>
+      </section>
+
+      <!-- ===== 中階 10:函式 ===== -->
+      <section class="chap" id="py-func" data-level="中階">
+        <h3>10. 函式</h3>
+<pre class="code" data-lang="py" data-run>
+def greet(name, greeting="你好"):      # greeting 有預設值
+    """回傳問候語(這是 docstring 說明文字)"""
+    return f"{greeting},{name}!"
+
+print(greet("AZhong"))
+print(greet("AZhong", greeting="嗨"))   # 用名稱指定參數
+
+def min_max(nums):
+    return min(nums), max(nums)         # 可以回傳多個值
+lo, hi = min_max([3, 1, 2])
+print(lo, hi)
+</pre>
+        <p><code>*args</code> 收任意數量的參數,<code>**kwargs</code> 收任意數量的「名稱=值」參數:</p>
+<pre class="code" data-lang="py" data-run>
+def total(*nums):
+    return sum(nums)
+
+def info(**kw):
+    for k, v in kw.items():
+        print(k, "=", v)
+
+print(total(1, 2, 3, 4))
+info(name="AZhong", city="雲林")
+
+square = lambda x: x * x                # lambda:一行的小函式
+print(square(5))
+</pre>
+        <div class="note">不要用 <code>[]</code> 或 <code>{}</code> 當預設參數(例如 <code>def f(a=[])</code>),它會在多次呼叫間共用。請改用 <code>None</code>,再在函式裡建立新清單。</div>
+      </section>
+
+      <!-- ===== 中階 11:例外處理 ===== -->
+      <section class="chap" id="py-err" data-level="中階">
+        <h3>11. 例外處理 try / except</h3>
+<pre class="code" data-lang="py" data-run>
+try:
+    n = int(input("輸入數字:"))
+    print(10 / n)
+except ValueError:
+    print("請輸入整數")
+except ZeroDivisionError:
+    print("不能除以 0")
+except Exception as e:             # 其他所有錯誤
+    print("發生錯誤:", e)
+else:
+    print("沒有發生錯誤")           # 沒出錯才執行
+finally:
+    print("不論如何都會執行")       # 常用來關閉檔案、連線
+</pre>
+        <p>主動丟出錯誤:<code>raise ValueError("年齡不能是負數")</code>。常見例外:</p>
+        <div class="tbl"><table>
+          <tr><th>例外</th><th>常見原因</th></tr>
+          <tr><td><code>ValueError</code></td><td>值不合法,例如 <code>int("abc")</code></td></tr>
+          <tr><td><code>TypeError</code></td><td>型態不符,例如 <code>"1" + 1</code></td></tr>
+          <tr><td><code>IndexError</code> / <code>KeyError</code></td><td>索引超出範圍 / dict 找不到鍵</td></tr>
+          <tr><td><code>NameError</code></td><td>用了還沒定義的變數(常是拼錯)</td></tr>
+          <tr><td><code>FileNotFoundError</code></td><td>開啟的檔案不存在</td></tr>
+          <tr><td><code>ModuleNotFoundError</code></td><td>import 的套件沒安裝(要用 pip)</td></tr>
+        </table></div>
+      </section>
+
+      <!-- ===== 中階 12:檔案讀寫 ===== -->
+      <section class="chap" id="py-file" data-level="中階">
+        <h3>12. 檔案讀寫與 JSON</h3>
+        <p><code>with open(...)</code> 會在區塊結束時自動關閉檔案,是最推薦的寫法。中文檔案請加上 <code>encoding="utf-8"</code>。</p>
+<pre class="code" data-lang="py">
+with open("note.txt", "w", encoding="utf-8") as f:
+    f.write("第一行\n")
+    f.write("第二行\n")
+
+with open("note.txt", "r", encoding="utf-8") as f:
+    for line in f:                 # 一行一行讀
+        print(line.strip())
+
+import json
+data = {"name": "AZhong", "skills": ["Python", "HTML"]}
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)   # 寫入 JSON
+with open("data.json", "r", encoding="utf-8") as f:
+    print(json.load(f))                                # 讀回 dict
+</pre>
+        <div class="tbl"><table>
+          <tr><th>模式</th><th>說明</th></tr>
+          <tr><td><code>"r"</code></td><td>讀取(預設),檔案不存在會出錯</td></tr>
+          <tr><td><code>"w"</code></td><td>寫入,會清空原本內容</td></tr>
+          <tr><td><code>"a"</code></td><td>附加在檔案最後面</td></tr>
+          <tr><td><code>"b"</code></td><td>二進位模式,例如圖片:<code>"rb"</code>、<code>"wb"</code></td></tr>
+        </table></div>
+        <div class="note">這一章沒有「試試看」按鈕:編譯器在瀏覽器裡執行,無法讀寫你電腦裡的檔案。請在自己電腦上執行這些範例。</div>
+      </section>
+
+      <!-- ===== 中階 13:模組與 import ===== -->
+      <section class="chap" id="py-import" data-level="中階">
+        <h3>13. 模組與 import</h3>
+        <p><b>模組</b>就是一個 <code>.py</code> 檔,裡面的函式與變數可以被別的程式拿來用;許多模組放在一個資料夾裡就是<b>套件</b>。用 <code>import</code> 載入:</p>
+<pre class="code" data-lang="py" data-run>
+import math                          # 載入整個模組,用 模組名.功能
+print(math.sqrt(16), math.pi)
+
+import random as rd                  # as:取別名,少打幾個字
+print(rd.randint(1, 6), rd.choice(["A", "B", "C"]))
+
+from datetime import datetime        # 只載入需要的部分
+print(datetime.now().strftime("%Y-%m-%d %H:%M"))
+
+from math import ceil, floor         # 一次載入多個
+print(ceil(2.1), floor(2.9))         # 3 2
+</pre>
+        <div class="tbl"><table>
+          <tr><th>常用標準庫</th><th>用途</th></tr>
+          <tr><td><code>math</code></td><td>數學運算(sqrt、pi、ceil…)</td></tr>
+          <tr><td><code>random</code></td><td>亂數、隨機挑選、洗牌</td></tr>
+          <tr><td><code>datetime</code> / <code>time</code></td><td>日期與時間</td></tr>
+          <tr><td><code>os</code> / <code>pathlib</code></td><td>檔案與路徑操作</td></tr>
+          <tr><td><code>sys</code></td><td>系統資訊、命令列參數</td></tr>
+          <tr><td><code>json</code> / <code>csv</code></td><td>讀寫 JSON、CSV 檔</td></tr>
+          <tr><td><code>re</code></td><td>正規表示式(文字比對)</td></tr>
+          <tr><td><code>collections</code></td><td>Counter、defaultdict 等進階資料結構</td></tr>
+        </table></div>
+        <p>自己的模組:把函式寫在 <code>tools.py</code>,在同一個資料夾的 <code>main.py</code> 就能匯入:</p>
+<pre class="code" data-lang="py">
+# tools.py
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":      # 只有「直接執行 tools.py」才會跑,被 import 時不會
+    print(add(1, 2))
+
+# main.py
+import tools
+from tools import add
+print(tools.add(3, 4), add(5, 6))
+</pre>
+        <div class="note">不要寫 <code>from math import *</code>:會把所有名稱倒進來,容易和自己的變數撞名。第三方套件(例如 requests)要先用 <code>pip install</code> 安裝才能 import,見後面「pip」章節。</div>
+      </section>
+
+      <!-- ===== 中階 14:推導式 ===== -->
+      <section class="chap" id="py-comp" data-level="中階">
+        <h3>14. 推導式(Comprehension)</h3>
+        <p>用一行建立清單、字典或集合,是 Python 很有特色的寫法。</p>
+<pre class="code" data-lang="py" data-run>
+squares = [x * x for x in range(1, 6)]             # [1, 4, 9, 16, 25]
+evens = [x for x in range(10) if x % 2 == 0]       # 加上條件
+words = ["apple", "kiwi", "banana"]
+lengths = {w: len(w) for w in words}               # dict 推導式
+letters = {c for c in "hello"}                     # set 推導式
+print(squares, evens, lengths, letters)
+
+total = sum(x * x for x in range(1000))            # 生成器運算式:不會先建立整個清單,省記憶體
+print(total)
+</pre>
+      </section>
+
+      <!-- ===== 進階 15:物件導向 ===== -->
+      <section class="chap" id="py-oop" data-level="進階">
+        <h3>15. 物件導向(class)</h3>
+        <p>class 是「設計圖」,用它可以建立很多個「物件」。<code>self</code> 代表物件自己。</p>
+<pre class="code" data-lang="py" data-run>
+class Student:
+    school = "虎尾科大"                     # 類別變數:所有物件共用
+
+    def __init__(self, name, score):       # 建立物件時自動執行
+        self.name = name                   # 實例變數:每個物件自己的
+        self.score = score
+
+    def is_pass(self):                     # 方法
+        return self.score >= 60
+
+    def __str__(self):                     # print(物件) 時顯示的內容
+        return f"{self.name}({self.score})"
+
+s = Student("AZhong", 95)
+print(s, s.is_pass(), Student.school)
+</pre>
+        <p>繼承:子類別沿用父類別的功能,並可以覆寫或新增:</p>
+<pre class="code" data-lang="py" data-run>
+class Student:
+    def __init__(self, name):
+        self.name = name
+    def intro(self):
+        return f"我是 {self.name}"
+
+class Graduate(Student):                    # 括號裡放父類別
+    def __init__(self, name, thesis):
+        super().__init__(name)              # 呼叫父類別的 __init__
+        self.thesis = thesis
+    def intro(self):                        # 覆寫
+        return super().intro() + f",研究:{self.thesis}"
+
+print(Graduate("AZhong", "AI 網頁生成").intro())
+</pre>
+        <p>常用的裝飾器與 dataclass:</p>
+<pre class="code" data-lang="py" data-run>
+from dataclasses import dataclass
+
+@dataclass                                  # 自動產生 __init__、__repr__、__eq__
+class Point:
+    x: int
+    y: int
+
+class Circle:
+    def __init__(self, r):
+        self._r = r                         # 底線開頭:約定「內部使用」
+    @property
+    def area(self):                         # 像屬性一樣使用:c.area
+        return 3.14159 * self._r ** 2
+    @staticmethod
+    def unit():                             # 不需要 self 的工具方法
+        return Circle(1)
+
+print(Point(1, 2), Circle(2).area, Circle.unit().area)
+</pre>
+        <div class="tbl"><table>
+          <tr><th>魔術方法</th><th>用途</th></tr>
+          <tr><td><code>__init__</code></td><td>建立物件時初始化</td></tr>
+          <tr><td><code>__str__</code> / <code>__repr__</code></td><td>print 顯示 / 開發除錯顯示</td></tr>
+          <tr><td><code>__len__</code></td><td>讓物件能用 <code>len()</code></td></tr>
+          <tr><td><code>__eq__</code> / <code>__lt__</code></td><td>定義 <code>==</code> 與 <code>&lt;</code> 的行為</td></tr>
+        </table></div>
+      </section>
+
+      <!-- ===== 進階 16:進階語法 ===== -->
+      <section class="chap" id="py-adv" data-level="進階">
+        <h3>16. 進階語法</h3>
+        <p><b>生成器(yield)</b>:一次產生一個值,需要時才計算,適合處理大量資料。</p>
+<pre class="code" data-lang="py" data-run>
+def countdown(n):
+    while n > 0:
+        yield n                 # 暫停並交出一個值,下次從這裡繼續
+        n -= 1
+
+print(list(countdown(3)))       # [3, 2, 1]
+</pre>
+        <p><b>裝飾器</b>:在不改原函式的情況下加功能,例如計時:</p>
+<pre class="code" data-lang="py" data-run>
+import time
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} 花了 {time.time() - start:.4f} 秒")
+        return result
+    return wrapper
+
+@timer                          # 等於 work = timer(work)
+def work():
+    return sum(range(1_000_000))
+
+work()
+</pre>
+        <p><b>排序與高階函式</b>、<b>型別提示</b>、<b>match-case</b>(Python 3.10+)、<b>解包</b>:</p>
+<pre class="code" data-lang="py" data-run>
+people = [("小明", 20), ("小華", 18), ("小美", 22)]
+print(sorted(people, key=lambda p: p[1]))            # 依年齡排序
+print(list(map(lambda p: p[0], people)))             # 取出名字
+print(list(filter(lambda p: p[1] >= 20, people)))    # 篩選
+
+def add(a: int, b: int) -> int:                      # 型別提示:給人與工具看,不會強制檢查
+    return a + b
+print(add(1, 2))
+
+command = "start"
+match command:
+    case "start":
+        print("開始")
+    case "stop":
+        print("停止")
+    case _:                                          # _ 代表其他情況
+        print("未知指令")
+
+first, *rest = [1, 2, 3, 4]                          # 解包:first=1, rest=[2, 3, 4]
+merged = {**{"a": 1}, **{"b": 2}}                    # 合併 dict
+print(first, rest, merged)
+if (n := len(rest)) > 2:                             # 海象運算子 := 同時指定與判斷
+    print("rest 有", n, "個")
+</pre>
+      </section>
+
+      <!-- ===== 工具 17:命令列與虛擬環境 ===== -->
+      <section class="chap" id="tool-venv" data-level="工具">
+        <h3>17. Python 命令列與虛擬環境</h3>
+        <p>虛擬環境讓每個專案有自己獨立的套件,不同專案的版本不會互相打架。建議每個專案都建一個。</p>
+<pre class="code" data-lang="sh">
+python --version                # 查看版本
+python hello.py                 # 執行檔案
+python -m venv venv             # 在目前資料夾建立名為 venv 的虛擬環境
+
+venv\Scripts\activate           # 啟用(Windows)
+source venv/bin/activate        # 啟用(macOS / Linux)
+deactivate                      # 離開虛擬環境
+</pre>
+        <div class="note">啟用成功後,命令列最前面會出現 <code>(venv)</code>。記得把 <code>venv/</code> 加進 <code>.gitignore</code>,不要上傳到 GitHub。</div>
+      </section>
+
+      <!-- ===== 工具 18:pip ===== -->
+      <section class="chap" id="tool-pip" data-level="工具">
+        <h3>18. pip 套件管理</h3>
+        <p>pip 是 Python 的套件安裝工具,可以安裝別人寫好的第三方套件(在 PyPI 網站上)。</p>
+<pre class="code" data-lang="sh">
+pip install requests            # 安裝套件
+pip install flask==3.0.0        # 安裝指定版本
+pip install --upgrade requests  # 升級套件
+pip uninstall requests          # 移除套件
+pip list                        # 列出已安裝的套件
+pip show flask                  # 查看套件資訊(版本、位置)
+pip freeze > requirements.txt   # 把目前套件與版本存成清單
+pip install -r requirements.txt # 依清單一次安裝(換電腦或給別人用)
+python -m pip install requests  # 確保裝到「目前這個 Python」(多版本時很有用)
+</pre>
+        <div class="tbl"><table>
+          <tr><th>常見套件</th><th>用途</th></tr>
+          <tr><td><code>requests</code></td><td>發送 HTTP 請求、串接 API</td></tr>
+          <tr><td><code>flask</code> / <code>django</code></td><td>網頁後端框架</td></tr>
+          <tr><td><code>pymongo</code></td><td>操作 MongoDB 資料庫</td></tr>
+          <tr><td><code>pandas</code> / <code>numpy</code></td><td>資料分析、數值運算</td></tr>
+          <tr><td><code>matplotlib</code></td><td>畫圖表</td></tr>
+          <tr><td><code>beautifulsoup4</code></td><td>解析網頁(爬蟲)</td></tr>
+          <tr><td><code>pytest</code></td><td>自動化測試</td></tr>
+        </table></div>
+        <p>安裝後就能在程式裡 <code>import</code>:</p>
+<pre class="code" data-lang="py">
+import requests
+
+r = requests.get("https://api.github.com")
+print(r.status_code)     # 200 代表成功
+print(r.json())          # 把回傳的 JSON 轉成 dict
+</pre>
+        <div class="note">編譯器是在瀏覽器裡跑,可以用大部分標準庫(math、random、json…),但像 requests 這類第三方套件請在自己電腦用 pip 安裝後執行。</div>
+      </section>
+
+      <!-- ===== 工具 19:Git ===== -->
+      <section class="chap" id="tool-git" data-level="工具">
+        <h3>19. Git 常用指令</h3>
+        <p>Git 是版本控制工具,能記錄每次修改、回到舊版本、多人合作;GitHub 則是放 Git 專案的網站。</p>
+<pre class="code" data-lang="sh">
+# ── 第一次使用:設定身分 ──
+git config --global user.name "AZhong"
+git config --global user.email "你的信箱@example.com"
+
+# ── 開始一個專案 ──
+git init                         # 把目前資料夾變成 Git 專案
+git clone https://github.com/帳號/專案名.git    # 下載別人(或自己)的專案
+
+# ── 日常三步驟:改檔案 → 暫存 → 提交 ──
+git status                       # 看目前哪些檔案有變動
+git add .                        # 把所有變動放進暫存區(只加單一檔案:git add 檔名)
+git commit -m "說明這次改了什麼"   # 提交,產生一個版本紀錄
+git log --oneline                # 查看提交紀錄(一行一筆)
+git diff                         # 看還沒暫存的修改內容
+
+# ── 和 GitHub 同步 ──
+git remote add origin https://github.com/帳號/專案名.git   # 設定遠端(只需一次)
+git push -u origin main          # 第一次推上去
+git push                         # 之後推上去
+git pull                         # 把遠端最新內容拉下來並合併
+git fetch                        # 只下載遠端資訊,不合併
+</pre>
+        <p><b>分支</b>:在不影響主線的情況下開發新功能,完成後再合併。</p>
+<pre class="code" data-lang="sh">
+git branch                       # 列出分支
+git switch -c new-feature        # 建立並切換到新分支
+git switch main                  # 切回主分支
+git merge new-feature            # 把 new-feature 合併進目前分支
+git branch -d new-feature        # 刪除已合併的分支
+</pre>
+        <p><b>救援與復原</b>:</p>
+<pre class="code" data-lang="sh">
+git restore 檔名                  # 丟掉這個檔案還沒提交的修改(無法復原,小心)
+git restore --staged 檔名         # 把檔案從暫存區拿回來(修改保留)
+git reset --soft HEAD~1          # 撤銷上一次 commit,但修改保留
+git revert 提交編號               # 建立一個「反向提交」來抵銷某次提交(最安全)
+git stash                        # 先把修改暫時收起來
+git stash pop                    # 再拿出來
+</pre>
+        <p><code>.gitignore</code> 檔案列出不想上傳的東西(一行一個):</p>
+<pre class="code" data-lang="sh">
+venv/             # 虛擬環境
+__pycache__/      # Python 快取
+*.pyc
+.env              # 放密碼、金鑰的檔案,絕對不要上傳
+</pre>
+        <div class="tbl"><table>
+          <tr><th>GitHub Desktop 的操作</th><th>對應的指令</th></tr>
+          <tr><td>左邊 Changes 勾選檔案</td><td><code>git add</code></td></tr>
+          <tr><td>填 Summary 後按 Commit to main</td><td><code>git commit -m "…"</code></td></tr>
+          <tr><td>Push origin</td><td><code>git push</code></td></tr>
+          <tr><td>Fetch origin / Pull origin</td><td><code>git fetch</code> / <code>git pull</code></td></tr>
+        </table></div>
+      </section>
+
+      <!-- ===== 工具 20:常見錯誤與學習建議 ===== -->
+      <section class="chap" id="tool-tips" data-level="工具">
+        <h3>20. 常見錯誤與學習建議</h3>
+        <div class="tbl"><table>
+          <tr><th>錯誤訊息</th><th>通常的原因</th></tr>
+          <tr><td><code>SyntaxError</code></td><td>少了冒號 <code>:</code>、括號或引號沒配對</td></tr>
+          <tr><td><code>IndentationError</code></td><td>縮排不一致(空白與 Tab 混用、對不齊)</td></tr>
+          <tr><td><code>NameError</code></td><td>變數拼錯,或使用前沒有定義</td></tr>
+          <tr><td><code>TypeError</code></td><td>型態不符,例如字串加數字,忘了轉型</td></tr>
+          <tr><td><code>ModuleNotFoundError</code></td><td>套件沒安裝,或沒啟用虛擬環境</td></tr>
+        </table></div>
+        <ul>
+          <li><b>讀錯誤訊息:</b>先看最後一行(錯誤類型與原因),再往上找出錯的行號。</li>
+          <li><b>多動手:</b>每學一個語法就自己改一改、跑跑看,用「試試看」最快。</li>
+          <li><b>學習路線:</b>基礎語法 → 小練習(猜數字、記帳) → 標準庫 → Flask 做網頁後端 → 資料庫(例如 MongoDB) → 做出自己的專案。</li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+
+  <footer>© <span id="year">2026</span> azhong41241214 版權所有</footer>
+</main>
+
+<script src="../javascript/handbook.js"></script>
+</body>
+</html>

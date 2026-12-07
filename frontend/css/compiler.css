@@ -1,0 +1,176 @@
+/* ==========================================================
+   compiler.css:線上編譯器專用樣式(顏色、字型變數沿用 learn.css)
+   ========================================================== */
+
+/* ---------- 1. 版面寬度:編譯器需要比較寬的空間 ---------- */
+main.wide { max-width: 1200px; }
+header .bar { max-width: 1200px; }   /* 頂部列也加寬,和下方內容左右對齊 */
+.tool { padding-top: 40px; }
+
+/* ---------- 2. 工具列:左邊選語言,右邊放操作按鈕 ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.langs, .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* 語言切換按鈕;被選中(aria-pressed=true)時填上該語言的代表色 */
+.lg {
+  font: inherit;
+  font-weight: 700;
+  color: var(--c);
+  background: transparent;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  padding: 4px 18px;
+  cursor: pointer;
+}
+.lg[aria-pressed="true"] { background: var(--c); color: var(--bg); }
+
+/* 次要按鈕(載入範例、清除輸出) */
+.ghost {
+  font: inherit;
+  font-size: 15px;
+  color: var(--mute);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 16px;
+  cursor: pointer;
+}
+.ghost:hover { color: var(--ink); border-color: var(--mute); }
+
+/* 「執行」按鈕沿用 .btn.small,顏色改成綠色 */
+#run { background: var(--py); color: var(--bg); }
+#run:disabled { opacity: .5; cursor: wait; transform: none; }
+
+/* ---------- 3. 工作區:左右兩欄 ---------- */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* ---------- 4. 編輯區:行號 + 輸入框 ---------- */
+.ide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  background: #0A0F20;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 460px;
+}
+.gutter, #code {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 14px 0;
+  margin: 0;
+}
+.gutter {                    /* 行號欄:不可選取,隨輸入框同步捲動 */
+  color: #56628A;
+  text-align: right;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+}
+#code {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  resize: none;
+  outline: none;
+  padding-left: 14px;
+  padding-right: 14px;
+  white-space: pre;          /* 不自動換行,行號才會對得上 */
+  overflow: auto;
+  tab-size: 4;
+}
+.ide:focus-within { border-color: var(--c, var(--py)); }
+
+/* ---------- 5. 輸出區 ---------- */
+.out {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  height: 460px;
+  overflow: hidden;
+}
+.out-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--mute);
+}
+.console {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.console .ln { white-space: pre-wrap; word-break: break-word; }
+.console .err { color: var(--html); }       /* 錯誤訊息:橘色 */
+.console .sys { color: var(--mute); }       /* 系統提示:灰色 */
+/* ---------- 輸入那一行(等待中 / 輸入完成後都用同一個樣式) ----------
+   和程式輸出做出區隔:淡綠色底、左邊綠色粗線,上下留空,不會和輸出貼在一起 */
+.console .inrow {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 10px 0 14px;
+  padding: 6px 12px;
+  background: rgba(91, 214, 138, .08);
+  border-left: 3px solid var(--py);
+  border-radius: 0 8px 8px 0;
+}
+.inrow .in-tag {              /* 「輸入」小標籤 */
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--bg);
+  background: var(--py);
+  border-radius: 999px;
+  padding: 0 9px;
+}
+.inrow .in-prompt { color: var(--mute); }                       /* 提示文字:灰色 */
+.inrow .in-ans { color: var(--py); font-weight: 700; word-break: break-all; }   /* 使用者輸入的答案:綠色粗體 */
+.console .stdin {             /* 等待輸入時的輸入框 */
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--py);
+  outline: none;
+}
+.actions [hidden] { display: none; }
+#preview { flex: 1; width: 100%; border: 0; background: #fff; }   /* HTML 預覽區用白底 */
+#preview[hidden], .console[hidden] { display: none; }
+
+.hint { margin-top: 12px; color: var(--mute); font-size: 14px; }
+
+/* ---------- 6. 響應式設計 ---------- */
+@media (max-width: 820px) {
+  .work { grid-template-columns: minmax(0, 1fr); }   /* 改成上下排列 */
+  .ide, .out { height: 340px; }
+}
+@media (max-width: 600px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .actions { justify-content: flex-end; }
+}
