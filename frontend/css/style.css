@@ -166,6 +166,20 @@ nav a.on {
   border-radius: 999px;
 }
 
+/* 瀏覽人數的膠囊外框(樣式和時間一致,旁邊有一個眼睛圖示) */
+.views {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.views[hidden] { display: none; }              /* 沒有資料時完全不佔位置 */
+.views svg { width: 15px; height: 15px; }
+
 /* 時間旁邊會閃爍的小圓點 */
 .dot {
   width: 8px;
@@ -360,7 +374,7 @@ h1 span {
 /* 自動排列的欄位:空間夠就並排,不夠就自動換行(手機會變成單欄) */
 .skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 28px;
 }
 
@@ -552,6 +566,12 @@ footer {
     font-size: 13px;
     padding: 2px 10px;
   }
+  /* 瀏覽人數:手機上縮小,並隱藏「瀏覽人數」文字,只留圖示與數字 */
+  .views {
+    font-size: 13px;
+    padding: 2px 10px;
+  }
+  .views .lbl { display: none; }
   #theme {
     font-size: 13px;
     padding: 2px 10px;

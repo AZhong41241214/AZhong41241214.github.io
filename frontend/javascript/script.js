@@ -101,8 +101,8 @@
    代號留空時,這個功能不會執行,瀏覽人數也不會顯示。 */
 (function () {
   const GOATCOUNTER_CODE = 'azhong';                  // ← 你的 GoatCounter 代號(網址 azhong.goatcounter.com 前面那段)
-  const box = document.getElementById('views');
-  if (!GOATCOUNTER_CODE || !box) return;
+  const box = document.getElementById('views');       // 時間旁邊的瀏覽人數膠囊
+  if (!GOATCOUNTER_CODE) return;
 
   // 載入 GoatCounter 的統計程式,它會記錄「這一次瀏覽」
   const s = document.createElement('script');
@@ -110,6 +110,9 @@
   s.src = 'https://gc.zgo.at/count.js';
   s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
   document.head.appendChild(s);
+
+  // 找不到膠囊(例如 index.html 還是舊版)時,只記錄瀏覽,不顯示人數
+  if (!box) return;
 
   // 稍等一下(讓這次瀏覽先被記錄),再讀取累計人數並顯示;失敗就維持隱藏
   setTimeout(() => {
