@@ -299,15 +299,4 @@ document.querySelectorAll('.lg').forEach((b) => b.addEventListener('click', () =
 
 // 初始化:預設 JavaScript,頁尾年份更新成今年
 setLang('js');
-
-// 從「知識小寶典」按「試試看」過來時,自動切換語言並放入範例程式碼
-try {
-  const sent = sessionStorage.getItem('compilerLoad');
-  if (sent) {
-    sessionStorage.removeItem('compilerLoad');            // 用過就清掉,重新整理不會重複載入
-    const { lang: l, code: c } = JSON.parse(sent);
-    if (RUNNERS[l]) { setLang(l); code.value = c; updateGutter(); }
-  }
-} catch (e) {}
-
 $('year').textContent = new Date().getFullYear();
