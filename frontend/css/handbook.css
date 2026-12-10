@@ -45,6 +45,8 @@ nav a[aria-current="page"] { color: var(--ink); }  /* 目前所在頁面的導�
   padding: 12px 16px 14px;
 }
 .toc summary { font-weight: 900; cursor: pointer; }
+/* 目錄的 <nav> 會吃到 learn.css 裡「頂部導覽列」的樣式(橫向排列),這裡改回直式、可換行 */
+.toc nav { display: block; overflow: visible; gap: 0; }
 .toc h4 {                                   /* 分組標題:初階、中階… */
   margin: 14px 0 4px;
   font-size: 13px;
@@ -53,6 +55,8 @@ nav a[aria-current="page"] { color: var(--ink); }  /* 目前所在頁面的導�
 }
 .toc a {
   display: block;
+  white-space: normal;                       /* 長標題可換行 */
+  border-bottom: 0;
   text-decoration: none;
   color: var(--mute);
   font-size: 15px;
